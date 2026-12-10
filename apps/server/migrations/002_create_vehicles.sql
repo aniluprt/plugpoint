@@ -1,0 +1,21 @@
+CREATE TABLE IF NOT EXISTS vehicles (
+
+  id CHAR(36) NOT NULL,
+  user_id CHAR(36) NOT NULL,
+  make VARCHAR(60) NOT NULL,
+  model VARCHAR(60) NOT NULL,
+  vehicle_type ENUM('2W','3W','4W') NOT NULL,
+  battery_capacity_kwh DECIMAL(6,2) NOT NULL,
+  connector_type ENUM('TYPE2','CCS2','CHADEMO','GBT') NOT NULL,
+  supports_swapping BOOLEAN NOT NULL DEFAULT FALSE,
+  is_primary BOOLEAN NOT NULL DEFAULT FALSE,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  KEY idx_vehicles_user (user_id),
+  CONSTRAINT fk_vehicles_user
+    FOREIGN KEY (user_id) REFERENCES users (id)
+    ON DELETE CASCADE ON UPDATE CASCADE
+
+) 
+ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

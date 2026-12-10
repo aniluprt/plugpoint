@@ -1,0 +1,19 @@
+CREATE TABLE IF NOT EXISTS users (
+  
+  id CHAR(36) NOT NULL,
+  phone VARCHAR(16) NOT NULL,
+  full_name VARCHAR(120) NULL,
+  kyc_status ENUM('PENDING','VERIFIED','REJECTED') NOT NULL DEFAULT 'PENDING',
+  kyc_doc_type ENUM('CITIZENSHIP','DRIVING_LICENSE') NULL,
+  kyc_doc_url VARCHAR(255) NULL,
+  preferred_language ENUM('ne','en') NOT NULL DEFAULT 'ne',
+  is_active BOOLEAN NOT NULL DEFAULT TRUE,
+  last_login_at TIMESTAMP NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_users_phone (phone),
+  KEY idx_users_kyc_status (kyc_status)
+
+) 
+ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

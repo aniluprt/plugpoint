@@ -1,0 +1,27 @@
+﻿services:
+  mysql:
+    image: mysql:8.0
+    container_name: plugpoint-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE: plugpoint
+      MYSQL_USER: plugpoint
+      MYSQL_PASSWORD: plugpoint
+    ports:
+      - "3306:3306"
+    volumes:
+      - plugpoint_mysql_data:/var/lib/mysql
+      - ./mysql-init.sql:/docker-entrypoint-initdb.d/mysql-init.sql:ro
+    command: >
+      --character-set-server=utf8mb4
+      --collation-server=utf8mb4_unicode_ci
+      --default-authentication-plugin=mysql_native_password
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uplugpoint", "-pplugpoint"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  plugpoint_mysql_data:
